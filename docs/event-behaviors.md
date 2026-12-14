@@ -66,14 +66,19 @@
 
 ### images
 
+<img src="./image-layers.png" />
+
+**NOTE:** the background is only visible behind transparent parts of tiles. use the
+tile color controls and select transparent foreground, background, or both then paint
+tiles to allow the background to be seen. when you see gray diagonal stripes in the
+editor you are seeing the background layer.
+
 | image layer | meaning
 |--|--
 | background | below the room, events, and dialogue
 | midground | above the room, but below the events and dialogue
 | foreground | above the room and events, but below the dialogue
 | overlay | above the room, events, and dialogue
-
-<img src="./image-layers.png" />
 
 | name | type | meaning
 |--|--|--
