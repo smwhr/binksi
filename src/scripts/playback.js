@@ -781,15 +781,28 @@ class BipsiPlayback extends EventTarget {
                 portraitShown = await this.showPortrait(character, sentiment, choiceSayStyle)
             }  
 
-            //always display choices at the bottom
-            this.say(dialogChoicesTexts.join("\n"), {
+            // Print choices at the bottom, with optimized page size
+            const choicesText = dialogChoicesTexts.join("\n")
+            const choicesSayOptions = {
                 ...defaultSayStyle,
-                ...{"noMargin": true,
-                    "anchorX": 0, "anchorY": 1, lineWidth: 40*6,
-                    "lines": dialogChoicesTexts.length,
-                    },
-                ...choiceSayStyle, 
-                })
+                noMargin: true,
+                anchorX: 0,
+                anchorY: 1,
+                lineWidth: 40 * 6,
+                ...choiceSayStyle,
+            }
+            // Find lineCount by incrementing it & converting to pages until it fits on one page
+            // or we reach max lines of 8
+            let lineCount = dialogChoicesTexts.length
+            while (lineCount < 8) {
+                const options = this.dialoguePlayback.getOptions(choicesSayOptions)
+                const pages = scriptToPages(choicesText, {...options, lineCount })
+                // Break if it fits one page
+                if (pages.length === 1) break;
+                lineCount++
+            }
+
+            this.say(choicesText, { ...choicesSayOptions, lines: lineCount })
             
             const listenToChoice = (portraitShown) => {
                 const listener = (event) =>{
